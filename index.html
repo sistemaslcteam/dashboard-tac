@@ -2001,8 +2001,7 @@ function rowsToVentas(rows){
     var vendRaw=(String(r['Vendedor']||r['VENDEDOR']||'').trim()).toUpperCase()||'SIN ASIGNAR';
     var vend=CAT_MAP[cli]||vendRaw;
     // Mapeo de nombres de vendedor
-    var VEND_MAP={'LUIS CARDONA':'SUSSY/BRENDA','LUIS CARDONA ':'SUSSY/BRENDA','LUIS':'SUSSY/BRENDA'};
-    if(VEND_MAP[vend]) vend=VEND_MAP[vend];
+    if(vend.indexOf('LUIS')>=0||vend.indexOf('CARDONA')>=0) vend='SUSSY/BRENDA';
     return[
       String(r['Folio']||r['FOLIO']||'').replace(/\.0$/,'').trim(),
       oc,fecha,cli,vend,
@@ -2354,11 +2353,19 @@ async function loadFromGitHub(){
     // Cargar catálogo primero (define vendedores)
     if(cData&&Array.isArray(cData)){CAT=cData;CAT_MAP=buildCatMap(CAT);}
     // Cargar ventas y aplicar catálogo inmediatamente
+    // Renombrado de vendedores
+    function remapVend(r){
+      var vend=r[F.VENDEDOR]||'';
+      if(vend.indexOf('LUIS')>=0||vend.indexOf('CARDONA')>=0){
+        r=r.slice(); r[F.VENDEDOR]='SUSSY/BRENDA';
+      }
+      return r;
+    }
     if(vData&&Array.isArray(vData)){
       ALL=vData.map(function(r){
         var v=CAT_MAP[(r[F.CLIENTE]||'').toUpperCase()];
         if(v){ r=r.slice(); r[F.VENDEDOR]=v; }
-        return r;
+        return remapVend(r);
       });
       changed=true;
     } else if(ALL.length && CAT_MAP && Object.keys(CAT_MAP).length){
@@ -2366,7 +2373,7 @@ async function loadFromGitHub(){
       ALL=ALL.map(function(r){
         var v=CAT_MAP[(r[F.CLIENTE]||'').toUpperCase()];
         if(v){ r=r.slice(); r[F.VENDEDOR]=v; }
-        return r;
+        return remapVend(r);
       });
       changed=true;
     }
