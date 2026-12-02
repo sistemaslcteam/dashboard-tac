@@ -2001,7 +2001,7 @@ function rowsToVentas(rows){
     var vendRaw=(String(r['Vendedor']||r['VENDEDOR']||'').trim()).toUpperCase()||'SIN ASIGNAR';
     var vend=CAT_MAP[cli]||vendRaw;
     // Mapeo de nombres de vendedor
-    var VEND_MAP={'LUIS CARDONA':'SUSSY/BRENDA','LUIS':'SUSSY/BRENDA'};
+    var VEND_MAP={'LUIS CARDONA':'SUSSY/BRENDA','LUIS CARDONA ':'SUSSY/BRENDA','LUIS':'SUSSY/BRENDA'};
     if(VEND_MAP[vend]) vend=VEND_MAP[vend];
     return[
       String(r['Folio']||r['FOLIO']||'').replace(/\.0$/,'').trim(),
